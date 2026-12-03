@@ -270,39 +270,92 @@ That turns the controller's memory into something that can be watched, logged, a
 
 ### In code
 
-In Oct, a flow (Oct's state-machine construct) can declare its blackboard directly, as a typed `board` block alongside its states:
+Oct's state-machine construct, the `flow`, separates these concerns in its syntax.
+
+New information arrives each turn as a typed input (`accepts`).
+
+Private control memory that must persist is declared up front in a `board`.
+
+What the controller publishes each turn is a typed `yield`.
 
 ```oct
+package Fleet
+
 record ShipObservation {
-    Hull: Int            // percent
+    HullPercent: Int
     TargetAlive: Bool
-    TargetRange: Length
+    TargetRange: Float<m>
 }
 
-flow ShipController(obs: ShipObservation) -> Int {
+enum ShipAction {
+    FocusFire
+    Retreat
+    Search
+}
+
+enum ShipOutcome {
+    Withdrawn
+}
+
+flow ShipController(weaponRange: Float<m>) accepts obs: ShipObservation yields ShipAction -> ShipOutcome {
     board {
-        CurrentTarget: Int
-        Mode: Int
-        LastDamageTick: Int
+        RetreatLatched: Bool
+        TicksSinceContact: Int
     }
 
+    // Each turn passes through a guard state, then yields from an action state.
     state Engage {
         when {
-            case obs.Hull < 20 -> goto Retreat
+            case obs.HullPercent < 20 -> goto Retreat
             case obs.TargetAlive == false -> goto Search
-            else -> suspend
+            else -> goto Fire
         }
+    }
 
+    state Fire {
+        board.TicksSinceContact = 0
+        yield ShipAction.FocusFire
         goto Engage
     }
 
-    // ... Retreat, Search
+    state Retreat {
+        board.RetreatLatched = true
+        yield ShipAction.Retreat
+        goto Retreat
+    }
+
+    state Search {
+        board.TicksSinceContact = board.TicksSinceContact + 1
+        when {
+            case obs.TargetAlive and obs.TargetRange < weaponRange -> goto Engage
+            case board.TicksSinceContact > 300 -> return ShipOutcome.Withdrawn
+            else -> goto Scan
+        }
+    }
+
+    state Scan {
+        yield ShipAction.Search
+        goto Search
+    }
 }
 ```
 
-The board's fields are declared, typed, and owned by the flow.
+A host drives the controller one turn at a time:
 
-Nothing else writes them unless the flow allows it.
+```oct
+let ship = ShipController(4000.0m)
+Step(ship, ShipObservation { HullPercent: 64 TargetAlive: true TargetRange: 2500.0m })
+let action = Yielded(ship)!      // ShipAction.FocusFire
+let memory = BoardSnapshot(ship)! // read-only copy of the board
+```
+
+The board's fields are declared, typed, and default-initialized.
+
+Only the flow's own states may write them.
+
+Oct's guidance draws the same line this chapter draws: the board is for behavior-local control memory (latches, counters, commitments, resume targets), while data such as observations and telemetry belongs in records.
+
+That is the split between \(m_t\) and \(o_t\), enforced by the language.
 
 In C#, using Dominatus, the same idea is expressed with typed keys and an explicit split between agent-local and shared state:
 
@@ -848,6 +901,14 @@ On restore, the runtime re-enters the saved states and lets them start fresh, re
 This is exactly how Dominatus checkpoints work: the checkpoint records the active state path, the blackboards, and event cursors, and restoring re-enters those states with fresh step logic rather than attempting to resume a suspended function in the middle.
 
 The Dominatus documentation puts the idea memorably: save the spellbook, not the compiler's private iterator guts.
+
+Oct reaches the same design from the language side.
+
+An Oct flow's checkpoint contains its named state, construction values, board, resume slot, and the commitment of each `when policy` decision site.
+
+It does not contain local variables, and the language enforces this: a state's locals do not survive a `yield`, so anything that must outlive a turn has to be written to the board or carried in construction state.
+
+Checkpoints are taken only at turn boundaries, and the language's test fixtures check that continuing a machine in memory and restoring it from a checkpoint produce the same result for the deterministic, effect-free subset.
 
 This design has a useful side effect.
 
