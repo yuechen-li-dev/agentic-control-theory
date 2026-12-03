@@ -111,7 +111,7 @@ Policy expressiveness has a price measured in latency, compute, variance, and mo
 - Call-on-change and sensor cadence: invoking expensive policies only when inputs change
 - Why "always-on agent" designs (timer-driven LLM polling) are an architectural error, not a model-quality problem
 
-### Chapter 9 — Casting: LLMs as Bounded Performers *(planned)*
+### Chapter 9 — Casting: LLMs as Bounded Performers *(draft)*
 
 The LLM casting model as a control pattern.
 
