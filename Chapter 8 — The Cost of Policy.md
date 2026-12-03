@@ -589,6 +589,10 @@ flow TicketTriage() accepts turn: TicketTurn yields TriageRequest -> Int {
 }
 ```
 
+The stored verdict lives in the flow's `board`, its flow-local blackboard: the one place a flow may keep mutable memory across turns.
+
+The `TicketTurn` that arrives each turn is an immutable record; the controller reads it but never edits it.
+
 On a turn where nothing has changed, the controller routes using its stored verdict.
 
 The expensive policy is consulted once per revision, however many turns pass.
@@ -648,6 +652,8 @@ flow ShipTactics() accepts t: Tactical yields ShipAction -> Int {
     }
 }
 ```
+
+This flow declares no board at all, because the commitment is owned by the `when policy` site itself and is saved with the flow's checkpoint.
 
 The site holds its committed action until it has been evaluated `min_commit` times, and thereafter switches only when a challenger beats the current choice's score by more than `hysteresis`.
 

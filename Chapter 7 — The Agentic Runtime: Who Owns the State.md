@@ -272,9 +272,9 @@ That turns the controller's memory into something that can be watched, logged, a
 
 Oct's state-machine construct, the `flow`, separates these concerns in its syntax.
 
-New information arrives each turn as a typed input (`accepts`).
+New information arrives each turn as a typed input (`accepts`), usually a record.
 
-Private control memory that must persist is declared up front in a `board`.
+The flow's own memory lives in its `board`: a flow-local blackboard with a fixed, struct-like shape, declared up front.
 
 What the controller publishes each turn is a typed `yield`.
 
@@ -349,13 +349,21 @@ let action = Yielded(ship)!      // ShipAction.FocusFire
 let memory = BoardSnapshot(ship)! // read-only copy of the board
 ```
 
-The board's fields are declared, typed, and default-initialized.
+The board is the flow's blackboard.
 
-Only the flow's own states may write them.
+Its fields are declared, typed, and default-initialized, and its shape cannot grow at runtime.
 
-Oct's guidance draws the same line this chapter draws: the board is for behavior-local control memory (latches, counters, commitments, resume targets), while data such as observations and telemetry belongs in records.
+Only the flow's own states may write them, and the host can read a copy at any time with `BoardSnapshot`.
 
-That is the split between \(m_t\) and \(o_t\), enforced by the language.
+Everything else the flow touches is immutable.
+
+Oct records are values: a field is never assigned in place, and changing record-shaped data means constructing a new value (`obs with { HullPercent: 50 }`).
+
+So the observation that arrives as turn input cannot be quietly edited by the controller that reads it.
+
+The only mutable memory a flow has is the memory it declared.
+
+That is the split between \(m_t\) and \(o_t\), enforced by the language: observations arrive as immutable values, and controller memory lives in one declared, owned, inspectable place.
 
 In C#, using Dominatus, the same idea is expressed with typed keys and an explicit split between agent-local and shared state:
 
