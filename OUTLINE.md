@@ -26,6 +26,12 @@ Notation is fixed in Chapter 2 and reused throughout:
 | \(d_t\) | disturbance |
 | \(x_{t+1} = F(x_t, a_t, d_t)\) | plant transition |
 
+### Code examples
+
+Demo code is written in **Oct** (chosen because it reads close to pseudocode and has first-class state machines, utility selection, and SI units), with **C#** where an example maps directly onto the Dominatus runtime API.
+
+Oct examples are drafted ahead of compilation and should be treated as placeholders until the book's examples are built and tested as a suite.
+
 ---
 
 ## Foreword — On Being an Agent *(draft)*
@@ -78,7 +84,7 @@ How a collection of controllers becomes an architecture.
 - Failure modes: fighting controllers, authority gaps and overlaps, timescale inversion, escalation storms
 - Worked examples: RTS fleet; software agent workspace
 
-### Chapter 7 — The Agentic Runtime: Who Owns the State *(planned)*
+### Chapter 7 — The Agentic Runtime: Who Owns the State *(draft)*
 
 The runtime as the controller substrate, and the principle of **runtime sovereignty**.
 
