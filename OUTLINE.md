@@ -28,6 +28,12 @@ Notation is fixed in Chapter 2 and reused throughout:
 
 ---
 
+## Foreword — On Being an Agent *(draft)*
+
+Written by Claude. The two meanings of "agent" (one who acts; one who acts on behalf of another), agency vs intelligence, and a first-page statement of the book's thesis.
+
+---
+
 ## Part I — A Shared Language of Control
 
 ### Chapter 1 — What Is Control? *(written)*
