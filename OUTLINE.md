@@ -160,7 +160,7 @@ Agentic software development analyzed with the book's own tools.
 - Why line-by-line human review is the wrong layer for human attention, and architecture is the right one
 - "Trust, but verify" as an engineering principle
 
-### Chapter 13 — Putting Intelligence in Its Place *(planned)*
+### Chapter 13 — Putting Intelligence in Its Place *(draft)*
 
 Synthesis and open problems.
 
