@@ -67,13 +67,13 @@ Consider what a controller at this layer needs, in the vocabulary of Chapter 2.
 
 The orchestrator's plant is the whole system.
 
-It needs an accurate \(\hat{x}\): which parts exist, what each does, how they depend on one another, which are sound and which are fragile.
+It needs an accurate $\hat{x}$: which parts exist, what each does, how they depend on one another, which are sound and which are fragile.
 
 For a large project, that estimate is enormous, and it changes every time work is done.
 
 ### Memory of its own decisions
 
-The orchestrator needs \(m\): not just *what* was decided, but *why*.
+The orchestrator needs $m$: not just *what* was decided, but *why*.
 
 Why this boundary was drawn here.
 
@@ -83,13 +83,13 @@ Why a part that looks redundant is actually load-bearing.
 
 ### An objective that can itself be revised
 
-The orchestrator's \(r\) is not fixed.
+The orchestrator's $r$ is not fixed.
 
 Part of its job is noticing that the objective was wrong, or has drifted, and changing it.
 
 ### A policy that improves with experience
 
-The orchestrator's \(\pi\) should get better as it sees how its decisions turn out.
+The orchestrator's $\pi$ should get better as it sees how its decisions turn out.
 
 A good orchestrator who has watched one architecture fail does not need to watch it fail again.
 
@@ -157,7 +157,7 @@ Patterns become instincts.
 
 A senior engineer does not consult a note saying "porting a codebase imports its hidden assumptions"; the lesson has been absorbed into how they evaluate every porting proposal they see.
 
-This is **continual learning**: the policy \(\pi\) is updated by the experience of using it.
+This is **continual learning**: the policy $\pi$ is updated by the experience of using it.
 
 ### State in a briefing
 
@@ -281,9 +281,9 @@ As the project grows, the fraction of it any single iteration can see shrinks.
 
 ### A simple model of the plateau
 
-Let the project have size \(S\), and let a single iteration be able to perceive an amount \(W\) of it.
+Let the project have size $S$, and let a single iteration be able to perceive an amount $W$ of it.
 
-If the component an iteration needs already exists somewhere in the project, the chance that the iteration finds it is roughly proportional to \(W/S\), absent a reliable index.
+If the component an iteration needs already exists somewhere in the project, the chance that the iteration finds it is roughly proportional to $W/S$, absent a reliable index.
 
 So the expected rate of redundant work grows as the project grows:
 
@@ -293,11 +293,11 @@ $$
 
 Meanwhile, a growing share of each iteration's budget goes to rediscovering what exists, rather than extending it.
 
-Net progress per iteration falls toward zero as \(S\) grows past \(W\).
+Net progress per iteration falls toward zero as $S$ grows past $W$.
 
 The model is deliberately crude.
 
-Good tooling raises the effective \(W\) considerably: search, indexes, architecture documents, and memory all help.
+Good tooling raises the effective $W$ considerably: search, indexes, architecture documents, and memory all help.
 
 But each of those is a briefing, curated by someone, and the curation problem of Section 11.5 returns.
 

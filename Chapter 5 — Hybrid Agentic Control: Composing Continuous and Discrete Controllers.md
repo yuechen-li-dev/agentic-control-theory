@@ -579,7 +579,7 @@ $$
 
 This means:
 
-> The system's continuous behavior depends on which discrete mode \(m\) is active.
+> The system's continuous behavior depends on which discrete mode $m$ is active.
 
 For example:
 

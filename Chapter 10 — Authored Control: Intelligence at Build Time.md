@@ -46,7 +46,7 @@ This is the chess engine, and also every state machine, utility function, and gu
 
 The cost of the two approaches can be compared directly.
 
-Suppose a decision occurs at load \(L = N f\) for a duration \(T\).
+Suppose a decision occurs at load $L = N f$ for a duration $T$.
 
 Making every decision with an expensive policy costs:
 
@@ -60,7 +60,7 @@ $$
 C_{\text{authored}} = C_{\text{author}} + L \cdot T \cdot c_{\text{low}}
 $$
 
-where \(C_{\text{author}}\) includes everything it takes to produce, test, and review the controller.
+where $C_{\text{author}}$ includes everything it takes to produce, test, and review the controller.
 
 Authoring wins whenever:
 
@@ -68,7 +68,7 @@ $$
 T > \frac{C_{\text{author}}}{L \,(c_{\text{high}} - c_{\text{low}})}
 $$
 
-Because \(c_{\text{high}} \gg c_{\text{low}}\), and because \(L \cdot T\) grows with every hour the system runs, that threshold is usually crossed quickly.
+Because $c_{\text{high}} \gg c_{\text{low}}$, and because $L \cdot T$ grows with every hour the system runs, that threshold is usually crossed quickly.
 
 A controller that will make a million decisions over its lifetime does not need to be cheap to author.
 
@@ -100,7 +100,7 @@ A model that would take two seconds to decide whether one ship should retreat ca
 
 This changes the calculation of Section 10.1.
 
-\(C_{\text{author}}\) has fallen by a large factor.
+$C_{\text{author}}$ has fallen by a large factor.
 
 The break-even duration has fallen with it.
 
@@ -635,7 +635,7 @@ Each revision moves a class of decisions down Chapter 8's ladder, from a model c
 
 Each move lowers cost, lowers latency, removes variance, and adds tests.
 
-The escalation rate \(\epsilon\) of Chapter 6 falls.
+The escalation rate $\epsilon$ of Chapter 6 falls.
 
 The cost rate of Chapter 8 falls with it.
 

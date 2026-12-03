@@ -115,7 +115,7 @@ $$
 
 This means:
 
-> Given current state \(x_t\) and input \(u_t\), compute the next state.
+> Given current state $x_t$ and input $u_t$, compute the next state.
 
 For continuous systems, we usually do not jump directly from one state to the next.
 
@@ -125,7 +125,7 @@ $$
 \dot{x}=f(x,u)
 $$
 
-The dot over \(x\) means:
+The dot over $x$ means:
 
 $$
 \dot{x}=\frac{dx}{dt}
@@ -133,7 +133,7 @@ $$
 
 In plain language:
 
-> **How fast is \(x\) changing with respect to time?**
+> **How fast is $x$ changing with respect to time?**
 
 This is the continuous equivalent of a transition rule.
 
@@ -345,9 +345,9 @@ $$
 
 where:
 
-* \(u(t)\) is the control action,
-* \(e(t)\) is the error,
-* \(K_P\) is the proportional gain.
+* $u(t)$ is the control action,
+* $e(t)$ is the error,
+* $K_P$ is the proportional gain.
 
 In plain language:
 
@@ -543,8 +543,8 @@ $$
 
 where:
 
-* \(\omega_n\) is the natural frequency,
-* \(\zeta\) is the damping ratio.
+* $\omega_n$ is the natural frequency,
+* $\zeta$ is the damping ratio.
 
 The important cases are:
 
@@ -1009,13 +1009,13 @@ $$
 
 where:
 
-* \(x\) is the state vector,
-* \(u\) is the control input,
-* \(y\) is the output,
-* \(A\) describes internal plant dynamics,
-* \(B\) describes how inputs affect state,
-* \(C\) describes how state becomes output,
-* \(D\) describes any direct input-to-output effect.
+* $x$ is the state vector,
+* $u$ is the control input,
+* $y$ is the output,
+* $A$ describes internal plant dynamics,
+* $B$ describes how inputs affect state,
+* $C$ describes how state becomes output,
+* $D$ describes any direct input-to-output effect.
 
 For a programmer, the first equation can be read approximately as:
 
@@ -1077,7 +1077,7 @@ $$
 \dot{x}=Ax
 $$
 
-contains natural response modes determined by the eigenvalues of \(A\).
+contains natural response modes determined by the eigenvalues of $A$.
 
 You do not need the full linear-algebra derivation yet.
 
@@ -1153,7 +1153,7 @@ A transfer function describes the relationship between input and output after tr
 
 The important conceptual trick is that the Laplace transform converts differential equations into algebraic relationships.
 
-For example, differentiation in time becomes multiplication by \(s\).
+For example, differentiation in time becomes multiplication by $s$.
 
 That means ugly expressions involving:
 
@@ -1189,7 +1189,7 @@ $$
 G(s)=\frac{N(s)}{D(s)}
 $$
 
-The values of \(s\) that make:
+The values of $s$ that make:
 
 $$
 D(s)=0
@@ -1224,7 +1224,7 @@ They are effectively asking:
 
 ## 3.25 Zeros
 
-The values of \(s\) that make the numerator:
+The values of $s$ that make the numerator:
 
 $$
 N(s)=0
@@ -1319,7 +1319,7 @@ $$
 t+\tau
 $$
 
-where \(\tau\) is delay.
+where $\tau$ is delay.
 
 By the time the correction arrives, the plant may already have moved.
 
@@ -1646,7 +1646,7 @@ $$
 \dot{x}=f(x,u)
 $$
 
-where \(f\) is not linear.
+where $f$ is not linear.
 
 However, near some operating point, the system may behave approximately linearly.
 

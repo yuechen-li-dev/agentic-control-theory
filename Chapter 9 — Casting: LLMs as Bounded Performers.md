@@ -234,15 +234,15 @@ And a character can be inspected, saved, and debugged like any other runtime ent
 
 The context of a casting call deserves careful design, because it is the model's entire observation.
 
-Chapter 2 distinguished the plant state \(x_t\) from the observation \(o_t = H(x_t, n_t)\).
+Chapter 2 distinguished the plant state $x_t$ from the observation $o_t = H(x_t, n_t)$.
 
-For a cast model, the observation function \(H\) is the procedure that assembles its context.
+For a cast model, the observation function $H$ is the procedure that assembles its context.
 
-In the anti-pattern, \(H\) is "everything that has happened so far, truncated or summarized when it gets too long."
+In the anti-pattern, $H$ is "everything that has happened so far, truncated or summarized when it gets too long."
 
 That is an observation function nobody designed.
 
-In the casting pattern, \(H\) is explicit.
+In the casting pattern, $H$ is explicit.
 
 The Dominatus LLM context library models this as a **context packet**: a deterministic working set generated for one model call from versioned chunks of stored context, rather than from a chat transcript.
 
@@ -370,7 +370,7 @@ The model contributes exactly what it is good at: weighing a rich, ambiguous sit
 
 The game contributes exactly what it is good at: executing a known action correctly.
 
-In the notation of Chapter 2, the action set \(\mathcal{A}\) belongs to the runtime.
+In the notation of Chapter 2, the action set $\mathcal{A}$ belongs to the runtime.
 
 The model's policy chooses within it:
 

@@ -99,13 +99,13 @@ Examples:
 * a configuration value,
 * another controller's objective.
 
-The **authority** of a controller \(i\) is the set of effect channels it may write:
+The **authority** of a controller $i$ is the set of effect channels it may write:
 
 $$
 A_i \subseteq \mathcal{E}
 $$
 
-where \(\mathcal{E}\) is the set of all effect channels in the system.
+where $\mathcal{E}$ is the set of all effect channels in the system.
 
 In plain language:
 
@@ -129,7 +129,7 @@ The simplest well-behaved hierarchy obeys one rule:
 
 > **Each effect channel has exactly one writer at a time.**
 
-Formally, for any two distinct controllers \(i\) and \(j\) active at the same time:
+Formally, for any two distinct controllers $i$ and $j$ active at the same time:
 
 $$
 A_i \cap A_j = \emptyset
@@ -269,7 +269,7 @@ $$
 a_t = \arg\max_{a \in C_t} U(a, o_t, m_t)
 $$
 
-where \(C_t\) is the set of candidate commands.
+where $C_t$ is the set of candidate commands.
 
 This is the utility control of Chapter 4, applied to arbitration instead of behavior selection.
 
@@ -285,7 +285,7 @@ $$
 a_t = \sum_i w_i \, a^{(i)}_t
 $$
 
-where the weights \(w_i\) express how much each controller contributes.
+where the weights $w_i$ express how much each controller contributes.
 
 A classic example is steering: one controller pulls toward the goal, another pushes away from obstacles, and the resulting heading is their weighted sum.
 
@@ -668,9 +668,9 @@ We can now be more precise.
 
 Consider two nested controllers: an outer controller that sets the objective of an inner controller.
 
-Let \(T_{\text{in}}\) be the inner loop's response time, roughly its settling time.
+Let $T_{\text{in}}$ be the inner loop's response time, roughly its settling time.
 
-Let \(T_{\text{out}}\) be the outer loop's update period.
+Let $T_{\text{out}}$ be the outer loop's update period.
 
 The hierarchy behaves well when:
 
@@ -810,7 +810,7 @@ A navigation planner replanning once per second has a few hundred milliseconds.
 
 A mission planner choosing a new objective every few minutes has seconds to spare.
 
-Now place a policy whose decision latency is \(\tau(\pi)\).
+Now place a policy whose decision latency is $\tau(\pi)$.
 
 It can only live at a layer where:
 
@@ -918,15 +918,15 @@ $$
 \epsilon_k = \frac{\text{escalations from layer } k}{\text{decisions made by layer } k}
 $$
 
-If an upper layer costs \(c_{k+1}\) per decision, the expected cost the lower layer imposes on it per decision is roughly:
+If an upper layer costs $c_{k+1}$ per decision, the expected cost the lower layer imposes on it per decision is roughly:
 
 $$
 \epsilon_k \cdot c_{k+1}
 $$
 
-When the upper layer is a human, or a language model, \(c_{k+1}\) is large.
+When the upper layer is a human, or a language model, $c_{k+1}$ is large.
 
-So \(\epsilon_k\) must be small.
+So $\epsilon_k$ must be small.
 
 That gives a useful diagnostic:
 
