@@ -148,7 +148,7 @@ The book's central and most contestable claim, stated as a thesis with condition
 - Statement of the thesis and the conditions under which it would fail (durable global state, continual learning)
 - The trade-off: frozen policies give reproducibility, forking, and parallelism that humans cannot
 
-### Chapter 12 — Development as a Control Loop *(planned)*
+### Chapter 12 — Development as a Control Loop *(draft)*
 
 Agentic software development analyzed with the book's own tools.
 
