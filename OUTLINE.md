@@ -135,7 +135,7 @@ Using expensive intelligence to build cheap controllers.
 - Verification of authored controllers: tests, replay suites, invariants
 - Why authored control beats live LLM control in throughput, determinism, and cost, whenever LLM-class judgment is not required per decision
 
-### Chapter 11 — The Orchestrator: State, Learning, and the Limits of Automation *(planned)*
+### Chapter 11 — The Orchestrator: State, Learning, and the Limits of Automation *(draft)*
 
 The book's central and most contestable claim, stated as a thesis with conditions.
 
