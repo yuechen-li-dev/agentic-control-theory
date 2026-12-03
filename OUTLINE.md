@@ -98,7 +98,7 @@ The runtime as the controller substrate, and the principle of **runtime sovereig
 - Inspectability: a controller you cannot inspect is a controller you cannot debug
 - The runtime as an operating system for agents
 
-### Chapter 8 — The Cost of Policy *(planned)*
+### Chapter 8 — The Cost of Policy *(draft)*
 
 Policy expressiveness has a price measured in latency, compute, variance, and money.
 
