@@ -70,27 +70,27 @@ It becomes a design parameter.
 
 ## 8.2 A Cost Model for Policies
 
-We will describe the cost of a policy \(\pi\) with five quantities.
+We will describe the cost of a policy $\pi$ with five quantities.
 
-### Latency, \(\tau(\pi)\)
+### Latency, $\tau(\pi)$
 
 The time from presenting the inputs to receiving the decision.
 
-### Compute cost, \(c(\pi)\)
+### Compute cost, $c(\pi)$
 
 The resources consumed by one decision: energy, processor time, or, for hosted models, money.
 
-### Variance, \(\sigma(\pi)\)
+### Variance, $\sigma(\pi)$
 
 How much the decision can change when the same inputs are presented again.
 
-A deterministic policy has \(\sigma = 0\).
+A deterministic policy has $\sigma = 0$.
 
-### Failure rate, \(\phi(\pi)\)
+### Failure rate, $\phi(\pi)$
 
 The probability that a decision is unusable: a timeout, a malformed output, a refusal, a provider error.
 
-### Expressiveness, \(E(\pi)\)
+### Expressiveness, $E(\pi)$
 
 What the policy can represent: the range of inputs it can interpret and decisions it can justify.
 
@@ -98,7 +98,7 @@ The first four are costs.
 
 The last is the benefit that pays for them.
 
-A good controller is not the one with the greatest \(E\).
+A good controller is not the one with the greatest $E$.
 
 It is the one whose expressiveness is *sufficient* for the decision, at the lowest combination of the four costs.
 
@@ -116,7 +116,7 @@ Cost per decision is only half the picture.
 
 The other half is how many decisions are needed.
 
-For a system of \(N\) agents, each deciding at frequency \(f\), the **decision load** is:
+For a system of $N$ agents, each deciding at frequency $f$, the **decision load** is:
 
 $$
 L = N \cdot f
@@ -124,7 +124,7 @@ $$
 
 decisions per second.
 
-The total cost rate of a policy \(\pi\) used for all of those decisions is then:
+The total cost rate of a policy $\pi$ used for all of those decisions is then:
 
 $$
 \text{cost rate} = L \cdot c(\pi) = N \cdot f \cdot c(\pi)
@@ -224,7 +224,7 @@ The latency constraint is violated as well: a 30 Hz tick allows about 33 millise
 
 The decisions would always be stale, the Chapter 6 failure of timescale inversion.
 
-And the cost rate is \(6000 \cdot c_{\text{LLM}}\) per second, every second the simulation runs, whatever price per call one assumes.
+And the cost rate is $6000 \cdot c_{\text{LLM}}$ per second, every second the simulation runs, whatever price per call one assumes.
 
 None of this is an argument that the model would decide *badly*.
 
@@ -280,7 +280,7 @@ The previous section claimed that some decisions are "small."
 
 That can be made quantitative.
 
-A choice among \(k\) equally likely actions carries at most
+A choice among $k$ equally likely actions carries at most
 
 $$
 \log_2 k
@@ -350,7 +350,7 @@ But each management technique (hysteresis, recording, validation, retry) adds ma
 
 So variance belongs in the cost model alongside latency and compute.
 
-A policy with \(\sigma = 0\) is not merely more convenient.
+A policy with $\sigma = 0$ is not merely more convenient.
 
 It is cheaper to build around.
 
@@ -509,13 +509,13 @@ Software engineers know it as caching and memoization.
 
 In a runtime with typed blackboards and change journals (Chapter 7), it is straightforward: a decision records which keys it depends on, and is re-evaluated only when one of them is written.
 
-The cost rate then depends on the *rate of change* of the inputs, \(f_{\Delta}\), rather than the tick rate:
+The cost rate then depends on the *rate of change* of the inputs, $f_{\Delta}$, rather than the tick rate:
 
 $$
 \text{cost rate} = N \cdot f_{\Delta} \cdot c(\pi)
 $$
 
-For many systems, \(f_{\Delta} \ll f\).
+For many systems, $f_{\Delta} \ll f$.
 
 A customer's ticket changes when the customer writes, not 30 times a second.
 
@@ -611,7 +611,7 @@ Both were presented as stability tools, protection against chatter.
 
 They are also cost tools.
 
-A controller that commits to a decision for \(k\) evaluations makes, at most, one *switch* per \(k\) evaluations, and in many designs only needs to recompute expensive inputs when a switch is possible.
+A controller that commits to a decision for $k$ evaluations makes, at most, one *switch* per $k$ evaluations, and in many designs only needs to recompute expensive inputs when a switch is possible.
 
 In Oct, commitment and hysteresis are part of the language's controller decision form, `when policy`, whose selection site remembers its committed choice across turns:
 
@@ -687,19 +687,19 @@ And it can be evaluated a few hundred thousand times in the time the model takes
 
 ## 8.15 Escalation Budgets
 
-Chapter 6 introduced the escalation rate \(\epsilon\): the fraction of a layer's decisions passed to a more expensive layer above it.
+Chapter 6 introduced the escalation rate $\epsilon$: the fraction of a layer's decisions passed to a more expensive layer above it.
 
 Combining it with this chapter's cost model gives a useful design equation.
 
-If \(N\) agents decide at frequency \(f\), and a fraction \(\epsilon\) of those decisions escalate to a policy with cost \(c_{\text{high}}\), while the rest are handled by a cheap policy with cost \(c_{\text{low}}\), the total cost rate is:
+If $N$ agents decide at frequency $f$, and a fraction $\epsilon$ of those decisions escalate to a policy with cost $c_{\text{high}}$, while the rest are handled by a cheap policy with cost $c_{\text{low}}$, the total cost rate is:
 
 $$
 N \cdot f \cdot \big[(1-\epsilon)\,c_{\text{low}} + \epsilon\,c_{\text{high}}\big]
 $$
 
-When \(c_{\text{high}} \gg c_{\text{low}}\), the second term dominates unless \(\epsilon\) is very small.
+When $c_{\text{high}} \gg c_{\text{low}}$, the second term dominates unless $\epsilon$ is very small.
 
-So, for a given budget \(B\), the permissible escalation rate is approximately:
+So, for a given budget $B$, the permissible escalation rate is approximately:
 
 $$
 \epsilon \lesssim \frac{B}{N \cdot f \cdot c_{\text{high}}}
@@ -709,7 +709,7 @@ This turns an architectural principle into a number a team can design against.
 
 Suppose a town simulation has 50 characters ticking once per second, and the budget allows about one language-model scene every ten seconds on average.
 
-Then \(N f = 50\) decisions per second, and the escalation rate must be around:
+Then $N f = 50$ decisions per second, and the escalation rate must be around:
 
 $$
 \epsilon \approx \frac{0.1}{50} = 0.002
@@ -744,7 +744,7 @@ In the terms of this chapter, the design has three properties.
 
 **Its cost is set by the clock, not by events.**
 
-The model is consulted at frequency \(f_{\text{poll}}\) whether or not anything has changed.
+The model is consulted at frequency $f_{\text{poll}}$ whether or not anything has changed.
 
 Most of the time, nothing has.
 
@@ -786,15 +786,15 @@ It is an argument for spending them where they earn their cost.
 
 A simple condition captures when that is.
 
-Let \(V(\pi)\) be the expected value of the outcome when decisions are made by \(\pi\), measured in whatever units matter: money saved, errors avoided, user satisfaction.
+Let $V(\pi)$ be the expected value of the outcome when decisions are made by $\pi$, measured in whatever units matter: money saved, errors avoided, user satisfaction.
 
-An expensive policy \(\pi_{\text{high}}\) should replace a cheap policy \(\pi_{\text{low}}\) for a class of decisions when:
+An expensive policy $\pi_{\text{high}}$ should replace a cheap policy $\pi_{\text{low}}$ for a class of decisions when:
 
 $$
 \mathbb{E}[V(\pi_{\text{high}})] - \mathbb{E}[V(\pi_{\text{low}})] \;>\; C(\pi_{\text{high}}) - C(\pi_{\text{low}})
 $$
 
-where \(C\) collects all the costs of Section 8.2, including the engineering cost of managing variance.
+where $C$ collects all the costs of Section 8.2, including the engineering cost of managing variance.
 
 In words:
 
@@ -892,7 +892,7 @@ For high-frequency decisions, that still settles the question.
 
 What cheaper models *do* change is the boundary for rare decisions.
 
-As \(c_{\text{high}}\) falls, the escalation budget of Section 8.15 rises, and more chokepoints become affordable.
+As $c_{\text{high}}$ falls, the escalation budget of Section 8.15 rises, and more chokepoints become affordable.
 
 That is a good outcome, and entirely compatible with the tiered design.
 
@@ -926,7 +926,7 @@ This chapter treated the cost of a policy as a design parameter.
 
 ### The cost model
 
-A policy has latency \(\tau\), compute cost \(c\), variance \(\sigma\), and failure rate \(\phi\), purchased in exchange for expressiveness \(E\).
+A policy has latency $\tau$, compute cost $c$, variance $\sigma$, and failure rate $\phi$, purchased in exchange for expressiveness $E$.
 
 Choose the cheapest policy whose expressiveness is sufficient.
 

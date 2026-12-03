@@ -36,13 +36,13 @@ Start, as Chapter 2 did, with the plant.
 
 In software development, the plant is the **codebase**: its source files, its build configuration, its tests, its documentation.
 
-Its state \(x_t\) is the content of the repository at time \(t\).
+Its state $x_t$ is the content of the repository at time $t$.
 
 Its transitions are commits.
 
-Its disturbances \(d_t\) include everything the developer does not control: other contributors' changes, dependency updates, platform changes, new requirements arriving from outside.
+Its disturbances $d_t$ include everything the developer does not control: other contributors' changes, dependency updates, platform changes, new requirements arriving from outside.
 
-The objective \(r_t\) has two parts that are easy to confuse.
+The objective $r_t$ has two parts that are easy to confuse.
 
 The **specification** says what the software should do.
 
@@ -82,7 +82,7 @@ Reading the code observes the plant.
 
 Reading a *summary* of the code, including a model's own earlier summary or an agent's report of what it did, observes an **estimate** of the plant, made by someone else, at some earlier time.
 
-That distinction, between \(o_t\) and \(\hat{x}_t\), is the source of the most common failure in agent-assisted development.
+That distinction, between $o_t$ and $\hat{x}_t$, is the source of the most common failure in agent-assisted development.
 
 ---
 
@@ -240,7 +240,7 @@ With the vocabulary of the previous chapters, the familiar failures of agent-ass
 
 The agent states something false about the codebase, fluently and without hedging.
 
-In control terms, its observation was stale, partial, or not an observation at all; it acted on \(\hat{x}\) believing it was \(o\).
+In control terms, its observation was stale, partial, or not an observation at all; it acted on $\hat{x}$ believing it was $o$.
 
 **Remedy:** observe the plant directly for any claim that matters; record where each claim came from; prefer the repository to any summary of it.
 

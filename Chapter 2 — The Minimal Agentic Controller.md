@@ -78,9 +78,9 @@ $$
 x_t
 $$
 
-where \(t\) indicates time or control step.
+where $t$ indicates time or control step.
 
-The exact meaning of \(x_t\) depends on the system.
+The exact meaning of $x_t$ depends on the system.
 
 For a motor:
 
@@ -150,7 +150,7 @@ $$
 o_t = H(x_t)
 $$
 
-where \(H\) describes how plant state becomes observable information.
+where $H$ describes how plant state becomes observable information.
 
 A more realistic form may include noise:
 
@@ -158,7 +158,7 @@ $$
 o_t = H(x_t,n_t)
 $$
 
-where \(n_t\) represents measurement noise or uncertainty.
+where $n_t$ represents measurement noise or uncertainty.
 
 In normal language:
 
@@ -195,7 +195,7 @@ $$
 m_t
 $$
 
-The letter \(m\) is useful because this state often functions as **memory**.
+The letter $m$ is useful because this state often functions as **memory**.
 
 Examples include:
 
@@ -304,7 +304,7 @@ $$
 r_t
 $$
 
-The symbol \(r\) is traditional in control theory, where it often means reference or setpoint.
+The symbol $r$ is traditional in control theory, where it often means reference or setpoint.
 
 In Agentic Control Theory, the meaning is broader.
 
@@ -401,11 +401,11 @@ The policy is the mechanism that maps what the agent knows and wants into what i
 
 A useful general form is:
 
-
+$$
 (m_{t+1},a_t)
 =
 \pi(o_t,m_t,r_t)
-
+$$
 
 This looks intimidating if encountered cold, but its meaning is straightforward.
 
@@ -442,7 +442,9 @@ An **action** is what the agent selects.
 
 We write it as:
 
+$$
 a_t
+$$
 
 Examples:
 
@@ -552,20 +554,24 @@ stack = [Explore, AvoidObstacle]
 
 The plant state also changes.
 
+$$
 x_t \rightarrow x_{t+1}
+$$
 
 We can represent this more explicitly as:
 
+$$
 x_{t+1}
 =
 F(x_t,a_t,d_t)
+$$
 
 where:
 
-* \(x_t\) is current plant state,
-* \(a_t\) is the action applied,
-* \(d_t\) represents disturbances or external influences,
-* \(F\) describes how the plant evolves.
+* $x_t$ is current plant state,
+* $a_t$ is the action applied,
+* $d_t$ represents disturbances or external influences,
+* $F$ describes how the plant evolves.
 
 In plain language:
 
@@ -1071,7 +1077,7 @@ $$
 
 The policy has simply become more expressive.
 
-If the controller remembers its previous choice to avoid constant switching, that memory becomes part of \(m_t\).
+If the controller remembers its previous choice to avoid constant switching, that memory becomes part of $m_t$.
 
 ---
 

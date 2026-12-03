@@ -17,14 +17,14 @@ Notation is fixed in Chapter 2 and reused throughout:
 
 | Symbol | Meaning |
 | ------ | ------- |
-| \(x_t\) | plant state |
-| \(o_t = H(x_t, n_t)\) | observation |
-| \(m_t\) | controller state / memory |
-| \(r_t\) | objective / reference |
-| \(\pi\) | policy |
-| \(a_t\) | action |
-| \(d_t\) | disturbance |
-| \(x_{t+1} = F(x_t, a_t, d_t)\) | plant transition |
+| $x_t$ | plant state |
+| $o_t = H(x_t, n_t)$ | observation |
+| $m_t$ | controller state / memory |
+| $r_t$ | objective / reference |
+| $\pi$ | policy |
+| $a_t$ | action |
+| $d_t$ | disturbance |
+| $x_{t+1} = F(x_t, a_t, d_t)$ | plant transition |
 
 ### Code examples
 
@@ -102,7 +102,7 @@ The runtime as the controller substrate, and the principle of **runtime sovereig
 
 Policy expressiveness has a price measured in latency, compute, variance, and money.
 
-- A cost model for policies: latency \(\tau(\pi)\), compute cost \(c(\pi)\), output variance, failure rate
+- A cost model for policies: latency $\tau(\pi)$, compute cost $c(\pi)$, output variance, failure rate
 - The throughput gap between deterministic utility control and model-mediated control (RTSBenchmark vs a single LLM decision; why five orders of magnitude makes measurement noise irrelevant)
 - "The alarm clock and the PhD": generality is never free, even with perfect memory
 - Semantic chokepoints: where language-class judgment is actually required

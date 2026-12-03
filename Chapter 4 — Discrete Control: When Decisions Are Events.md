@@ -62,7 +62,7 @@ Real systems frequently need both.
 
 In Chapter 3, state meant quantities such as:
 
-```text id="y4zbu0"
+```text
 position
 velocity
 temperature
@@ -75,7 +75,7 @@ In discrete control, state can instead represent a **mode of behavior**.
 
 For example:
 
-```text id="3kfmp2"
+```text
 Stopped
 Starting
 Running
@@ -84,7 +84,7 @@ Faulted
 
 or:
 
-```text id="1yg8rj"
+```text
 Idle
 Patrol
 Chase
@@ -121,7 +121,7 @@ An FSM consists of:
 
 A simple motor supervisory controller might be:
 
-```text id="5bzfkn"
+```text
 Stopped
    │ StartRequested
    ▼
@@ -139,7 +139,7 @@ Stopped
 
 A fault may interrupt several modes:
 
-```text id="969mnb"
+```text
 Starting ─┐
 Running  ─┼─ FaultDetected → Faulted
 Stopping ─┘
@@ -157,7 +157,7 @@ Mechanical systems already contain discrete modes everywhere.
 
 A transmission may be:
 
-```text id="vvdyvv"
+```text
 Park
 Reverse
 Neutral
@@ -166,7 +166,7 @@ Drive
 
 A machine tool may be:
 
-```text id="n6phgy"
+```text
 Idle
 Homing
 Ready
@@ -178,7 +178,7 @@ EmergencyStop
 
 An aircraft controller may have modes such as:
 
-```text id="00nd7p"
+```text
 AltitudeHold
 HeadingHold
 Approach
@@ -200,25 +200,25 @@ A **transition** moves the controller from one discrete state to another.
 
 Suppose:
 
-```text id="ehfn7o"
+```text
 State = Patrol
 ```
 
 and the controller observes:
 
-```text id="7zz6oz"
+```text
 EnemyVisible = true
 ```
 
 A transition rule may say:
 
-```text id="4ubqiu"
+```text
 Patrol --EnemyVisible--> Chase
 ```
 
 In code-like form:
 
-```text id="6a2tk6"
+```text
 if State == Patrol
 and EnemyVisible:
     State = Chase
@@ -236,7 +236,7 @@ It may then produce effects that influence the plant.
 
 For example:
 
-```text id="407hr2"
+```text
 State = Chase
 → command movement toward target
 ```
@@ -253,7 +253,7 @@ The condition permitting a transition is often called a **guard**.
 
 For example:
 
-```text id="i7ee4y"
+```text
 Patrol
     when EnemyVisible
 → Chase
@@ -263,7 +263,7 @@ Patrol
 
 A more complicated guard might be:
 
-```text id="t49s7o"
+```text
 EnemyVisible
 && Distance < 20
 && Health > 30%
@@ -287,7 +287,7 @@ Discrete states often have behavior associated with their lifecycle.
 
 Conceptually:
 
-```text id="zrdpqq"
+```text
 Enter state
     ↓
 Run state behavior
@@ -301,7 +301,7 @@ Enter next state
 
 For example:
 
-```text id="tc376y"
+```text
 Enter Chase:
     acquire target
 
@@ -318,7 +318,7 @@ Different modes may activate different controllers.
 
 For example:
 
-```text id="pa2jpp"
+```text
 Idle:
     motor disabled
 
@@ -344,7 +344,7 @@ A transition may be triggered by an **event**.
 
 Examples:
 
-```text id="jpofaz"
+```text
 button pressed
 message received
 timer expired
@@ -357,7 +357,7 @@ An event represents something significant enough that the controller should reco
 
 Computer systems often organize control around event loops:
 
-```text id="n2u7bw"
+```text
 wait for event
 → process event
 → update state
@@ -377,7 +377,7 @@ Not all discrete controllers wait for explicit events.
 
 Many execute periodically:
 
-```text id="oy0rqy"
+```text
 every control tick:
     observe
     evaluate transitions
@@ -389,13 +389,13 @@ This resembles a sampled continuous controller, but the decision space differs.
 
 A continuous controller might compute:
 
-```text id="bgfyb7"
+```text
 Torque = 12.7 N·m
 ```
 
 A discrete controller may compute:
 
-```text id="vfnexu"
+```text
 Behavior = AvoidObstacle
 ```
 
@@ -411,7 +411,7 @@ A simple FSM often has deterministic transition logic.
 
 Given:
 
-```text id="3zk3w1"
+```text
 current state
 +
 current observation
@@ -421,7 +421,7 @@ there is exactly one next state.
 
 For example:
 
-```text id="kgcq1t"
+```text
 if LowBattery:
     Recharge
 else if EnemyVisible:
@@ -442,7 +442,7 @@ It can also become awkward as behavior becomes more complicated.
 
 Suppose a robot can independently be:
 
-```text id="gb7j8o"
+```text
 Moving / Stationary
 Armed / Unarmed
 Healthy / Damaged
@@ -454,7 +454,7 @@ If every combination becomes its own FSM state, the state count grows rapidly.
 
 For example:
 
-```text id="rc66el"
+```text
 MovingArmedHealthyConnectedLoaded
 MovingArmedHealthyConnectedEmpty
 MovingArmedHealthyDisconnectedLoaded
@@ -484,7 +484,7 @@ States can themselves contain substates.
 
 For example:
 
-```text id="5igbe0"
+```text
 Operational
 ├── Idle
 ├── Patrol
@@ -498,7 +498,7 @@ Now common transitions can exist at the higher level.
 
 For example:
 
-```text id="tiqs1k"
+```text
 Operational
     when CriticalFault
 → Faulted
@@ -514,7 +514,7 @@ Hierarchical states reduce duplication and make the control structure reflect co
 
 Consider a robot performing:
 
-```text id="68ewb7"
+```text
 InspectMachine
 ```
 
@@ -522,7 +522,7 @@ During inspection, it encounters an obstacle.
 
 It temporarily needs to perform:
 
-```text id="bi0rai"
+```text
 AvoidObstacle
 ```
 
@@ -530,13 +530,13 @@ After avoiding the obstacle, it should resume the inspection exactly where it le
 
 A flat FSM must somehow remember:
 
-```text id="jksipn"
+```text
 What was I doing before AvoidObstacle?
 ```
 
 One option is to encode transitions explicitly:
 
-```text id="gmpshl"
+```text
 InspectA → AvoidObstacleFromInspectA
 InspectB → AvoidObstacleFromInspectB
 InspectC → AvoidObstacleFromInspectC
@@ -546,7 +546,7 @@ This becomes unpleasant very quickly.
 
 What we really want is:
 
-```text id="h775pp"
+```text
 Suspend current behavior
 → temporarily perform another behavior
 → return to suspended behavior
@@ -562,43 +562,43 @@ A **pushdown automaton** extends a finite-state machine with a stack.
 
 Instead of remembering only:
 
-```text id="knicrz"
+```text
 CurrentState
 ```
 
 the controller may remember:
 
-```text id="cnphtr"
+```text
 ControlStack
 ```
 
 For example:
 
-```text id="d0jhgd"
+```text
 [Patrol]
 ```
 
 The controller encounters something interesting:
 
-```text id="5yxwh5"
+```text
 [Patrol, Investigate]
 ```
 
 Then an obstacle interrupts:
 
-```text id="x9r21r"
+```text
 [Patrol, Investigate, AvoidObstacle]
 ```
 
 Obstacle avoidance completes:
 
-```text id="dng8pc"
+```text
 [Patrol, Investigate]
 ```
 
 Investigation completes:
 
-```text id="jus3qz"
+```text
 [Patrol]
 ```
 
@@ -653,13 +653,13 @@ A control context may contain:
 
 So instead of thinking only:
 
-```text id="d15o27"
+```text
 State = Attack
 ```
 
 we may think:
 
-```text id="uovlmy"
+```text
 Current control context:
     Attack
     target = Enemy7
@@ -681,7 +681,7 @@ Discrete controller states often produce effects.
 
 For example:
 
-```text id="gcw0g6"
+```text
 Patrol
 → follow patrol path
 
@@ -701,7 +701,7 @@ Instead, it may command another controller.
 
 For example:
 
-```text id="caf7rl"
+```text
 Chase
     ↓
 DesiredVelocity = direction_to_target * speed
@@ -725,7 +725,7 @@ Changing controller state can itself be considered an action.
 
 Suppose:
 
-```text id="c1vd0y"
+```text
 Patrol → Chase
 ```
 
@@ -747,7 +747,7 @@ What happens when several transitions are valid at once?
 
 Suppose:
 
-```text id="xbwukg"
+```text
 EnemyVisible = true
 LowHealth    = true
 LowAmmo      = true
@@ -755,7 +755,7 @@ LowAmmo      = true
 
 Possible transitions include:
 
-```text id="6my19d"
+```text
 Attack
 Flee
 Reload
@@ -763,7 +763,7 @@ Reload
 
 One solution is fixed priority:
 
-```text id="s7677n"
+```text
 if LowHealth:
     Flee
 else if LowAmmo:
@@ -780,13 +780,13 @@ The first valid condition always wins regardless of degree.
 
 For example:
 
-```text id="dtla8h"
+```text
 Health = 29%
 ```
 
 may cause `Flee`, while:
 
-```text id="2dnp7g"
+```text
 Health = 31%
 ```
 
@@ -804,7 +804,7 @@ It is a switching-control problem.
 
 Suppose the rule is:
 
-```text id="8a1tlx"
+```text
 if Temperature > 100:
     Cooling = On
 else:
@@ -813,7 +813,7 @@ else:
 
 Now suppose the measured temperature fluctuates:
 
-```text id="bcv9ld"
+```text
 99.9
 100.1
 99.8
@@ -824,7 +824,7 @@ Now suppose the measured temperature fluctuates:
 
 The controller responds:
 
-```text id="pqk2y9"
+```text
 Off
 On
 Off
@@ -839,7 +839,7 @@ Software systems suffer the same problem.
 
 Suppose:
 
-```text id="jvl7oy"
+```text
 if EnemyDistance < 10:
     Attack
 else:
@@ -848,7 +848,7 @@ else:
 
 and distance fluctuates around 10:
 
-```text id="dd6je9"
+```text
 9.9
 10.1
 9.8
@@ -857,7 +857,7 @@ and distance fluctuates around 10:
 
 The agent becomes:
 
-```text id="iprrbz"
+```text
 Attack
 Chase
 Attack
@@ -876,14 +876,14 @@ One standard solution is hysteresis.
 
 Instead of:
 
-```text id="i3b6tu"
+```text
 Cooling On  if Temperature > 100
 Cooling Off if Temperature < 100
 ```
 
 we use:
 
-```text id="lpznwv"
+```text
 Cooling On  if Temperature > 102
 Cooling Off if Temperature < 98
 ```
@@ -894,7 +894,7 @@ The decision therefore depends not only on the current observation but also on c
 
 Graphically:
 
-```text id="mg7rf6"
+```text
             turn ON
               →
 ---------98---------102---------
@@ -906,13 +906,13 @@ The same principle applies beautifully to discrete software behavior.
 
 Instead of:
 
-```text id="xl8ql4"
+```text
 Attack if AttackUtility > ChaseUtility
 ```
 
 we may require:
 
-```text id="z5iqeh"
+```text
 Switch to Attack only if
 AttackUtility > ChaseUtility + HysteresisMargin
 ```
@@ -939,19 +939,19 @@ But another problem remains.
 
 Suppose a controller changes to a new behavior:
 
-```text id="4cb10u"
+```text
 Patrol → Investigate
 ```
 
 One tick later, another behavior becomes slightly more desirable:
 
-```text id="j8g4iz"
+```text
 Investigate → Patrol
 ```
 
 Then:
 
-```text id="rlw66f"
+```text
 Patrol → Investigate
 ```
 
@@ -963,7 +963,7 @@ Once a behavior is selected, the controller commits to it for some minimum durat
 
 For example:
 
-```text id="271qnl"
+```text
 Enter Investigate
 
 Do not reconsider ordinary transitions
@@ -981,7 +981,7 @@ This has close analogues in mechanical control:
 
 So although the implementation may look computational:
 
-```text id="f9mlam"
+```text
 if TimeInState < MinimumCommit:
     Stay
 ```
@@ -1012,7 +1012,7 @@ This is a major conceptual bridge between classical and discrete control.
 
 The same pattern appears in:
 
-```text id="bf9t8t"
+```text
 relay controllers
 hybrid systems
 game AI
@@ -1036,7 +1036,7 @@ Instead, we can assign each candidate action or state a **utility**.
 
 For example:
 
-```text id="t25i6l"
+```text
 Attack     = 0.65
 TakeCover  = 0.80
 Heal       = 0.90
@@ -1059,7 +1059,7 @@ It means:
 
 In pseudocode:
 
-```text id="nhciis"
+```text
 BestAction = None;
 BestScore = -Infinity;
 
@@ -1073,13 +1073,13 @@ for action in AvailableActions:
 
 Utility turns:
 
-```text id="kip0z1"
+```text
 Can I do this?
 ```
 
 into:
 
-```text id="0w9jg7"
+```text
 How much do I want to do this right now?
 ```
 
@@ -1099,7 +1099,7 @@ Utility asks:
 
 For example:
 
-```text id="7csban"
+```text
 Attack:
     Guard:
         EnemyVisible
@@ -1123,7 +1123,7 @@ This distinction avoids trying to encode everything into one giant score.
 
 Suppose:
 
-```text id="sxjvg2"
+```text
 AttackUtility = 0.71
 CoverUtility  = 0.70
 ```
@@ -1132,7 +1132,7 @@ The controller chooses `Attack`.
 
 Next tick:
 
-```text id="yd1gsj"
+```text
 AttackUtility = 0.70
 CoverUtility  = 0.71
 ```
@@ -1170,7 +1170,7 @@ Switching modes may itself have a cost.
 
 Suppose two options have utility:
 
-```text id="hfdnwl"
+```text
 CurrentBehavior = 0.70
 Candidate       = 0.74
 ```
@@ -1187,7 +1187,7 @@ Switching may involve:
 
 If switching costs:
 
-```text id="p74xxn"
+```text
 0.10 utility equivalent
 ```
 
@@ -1219,7 +1219,7 @@ Some conditions must override ordinary commitment.
 
 Examples:
 
-```text id="78oo9f"
+```text
 EmergencyStop
 CriticalFault
 CollisionImminent
@@ -1234,7 +1234,7 @@ So controllers often distinguish between:
 
 For example:
 
-```text id="rp9j5t"
+```text
 if Emergency:
     transition immediately
 else if MinimumCommitNotSatisfied:
@@ -1257,7 +1257,7 @@ Some states represent activities that naturally finish.
 
 For example:
 
-```text id="fg1of5"
+```text
 Reload
 OpenDoor
 NavigateToTarget
@@ -1272,7 +1272,7 @@ This becomes especially useful with pushdown control.
 
 For example:
 
-```text id="8kmfe1"
+```text
 [Patrol, Investigate]
 ```
 
@@ -1280,7 +1280,7 @@ For example:
 
 The stack pops:
 
-```text id="6gxpo4"
+```text
 [Patrol]
 ```
 
@@ -1296,7 +1296,7 @@ Activities may also fail.
 
 For example:
 
-```text id="ftgp43"
+```text
 NavigateToTarget
 → path unavailable
 → failure
@@ -1306,25 +1306,25 @@ A structured controller should represent failure explicitly.
 
 A parent might respond:
 
-```text id="hfhafn"
+```text
 TryAlternativeRoute
 ```
 
 or:
 
-```text id="17cpfh"
+```text
 AbortMission
 ```
 
 or:
 
-```text id="3bh9h4"
+```text
 AskHigherLevelController
 ```
 
 This means nested controllers can produce outcomes such as:
 
-```text id="u15v2i"
+```text
 Running
 Completed
 Failed
@@ -1352,7 +1352,7 @@ A behavior tree organizes tasks using nodes such as:
 
 A selector might mean:
 
-```text id="0pc2ug"
+```text
 Try:
     Flee
     Heal
@@ -1364,7 +1364,7 @@ Use the first option that can run successfully.
 
 A sequence might mean:
 
-```text id="my4fr0"
+```text
 Acquire target
 → Move to target
 → Perform action
@@ -1384,7 +1384,7 @@ The abstract loop does not change.
 
 It is easy to treat:
 
-```text id="o5fo7z"
+```text
 FSM
 behavior tree
 utility AI
@@ -1399,25 +1399,25 @@ They are different ways of representing policy.
 
 An FSM emphasizes:
 
-```text id="kndakk"
+```text
 explicit modes and transitions
 ```
 
 A behavior tree emphasizes:
 
-```text id="4vsayh"
+```text
 hierarchical task evaluation
 ```
 
 Utility control emphasizes:
 
-```text id="1xqxox"
+```text
 comparative desirability
 ```
 
 A planner emphasizes:
 
-```text id="mwe0mg"
+```text
 future action sequences
 ```
 
@@ -1429,7 +1429,7 @@ A sophisticated controller may combine all of them.
 
 A practical discrete controller might say:
 
-```text id="pp4qp3"
+```text
 Current stack:
     Mission
     Combat
@@ -1461,7 +1461,7 @@ This is exactly analogous to using different continuous controllers for differen
 
 Suppose a robot has states:
 
-```text id="ft94pe"
+```text
 Idle
 Navigate
 Dock
@@ -1470,7 +1470,7 @@ EmergencyStop
 
 In `Navigate`:
 
-```text id="xza17f"
+```text
 Discrete Controller
     ↓
 Desired trajectory
@@ -1486,7 +1486,7 @@ Motor command
 
 In `Dock`:
 
-```text id="vimw04"
+```text
 Discrete Controller
     ↓
 Docking controller
@@ -1520,7 +1520,7 @@ $$
 
 causes:
 
-```text id="ofhujc"
+```text
 Normal → OverheatProtection
 ```
 
@@ -1532,7 +1532,7 @@ $$
 
 causes:
 
-```text id="595tix"
+```text
 Mission → ReturnToCharge
 ```
 
@@ -1551,7 +1551,7 @@ Again, this is hybrid control.
 
 Suppose:
 
-```text id="3k8fnn"
+```text
 State A → State B → State A → State B → ...
 ```
 
@@ -1586,13 +1586,13 @@ A controller may reach a state from which no valid transition exists even though
 
 For example:
 
-```text id="m5gzju"
+```text
 State = WaitingForPermission
 ```
 
 but the system responsible for granting permission is:
 
-```text id="orwvq6"
+```text
 WaitingForCompletion
 ```
 
@@ -1612,7 +1612,7 @@ The controller keeps transitioning, but makes no meaningful progress.
 
 For example:
 
-```text id="2q0l2h"
+```text
 A → B → C → A → B → C → ...
 ```
 
@@ -1634,7 +1634,7 @@ This is **starvation**.
 
 For example:
 
-```text id="cjf1vn"
+```text
 Maintenance task:
     always eligible
 
@@ -1654,7 +1654,7 @@ Discrete controllers can often be made exactly deterministic.
 
 Given:
 
-```text id="t90nuo"
+```text
 same initial controller state
 same observations
 same timing
@@ -1662,7 +1662,7 @@ same timing
 
 the controller produces:
 
-```text id="x1kw02"
+```text
 same transitions
 same actions
 ```
@@ -1677,7 +1677,7 @@ This property is extremely valuable for:
 
 A controller trace might look like:
 
-```text id="rejdzy"
+```text
 t=0   Patrol
 t=12  Investigate
 t=15  AvoidObstacle
@@ -1767,7 +1767,7 @@ State machines may sound like a computer-science invention.
 
 But mechanical and control engineers already work with many equivalent concepts:
 
-```text id="4o6tx0"
+```text
 operating modes
 relay logic
 supervisory control
@@ -1786,21 +1786,21 @@ Likewise, computer scientists often rediscover mechanical-control ideas when the
 
 For example:
 
-```text id="rucntn"
+```text
 AI changes behavior every frame
 → add hysteresis
 ```
 
 or:
 
-```text id="cwsevn"
+```text
 scheduler keeps switching strategy
 → add minimum dwell time
 ```
 
 or:
 
-```text id="12hbnl"
+```text
 service keeps restarting
 → add restart backoff
 ```
@@ -1852,7 +1852,7 @@ At its core, a Dominatus controller can be understood as a stateful agent with:
 
 A simplified conceptual structure is:
 
-```text id="a8a7vd"
+```text
 Observe
     ↓
 Current control stack
@@ -1890,9 +1890,9 @@ $$
 
 where:
 
-* \(m_t\) is current controller state,
-* \(o_t\) is observation,
-* \(T\) is the transition function.
+* $m_t$ is current controller state,
+* $o_t$ is observation,
+* $T$ is the transition function.
 
 A utility controller may instead choose:
 
@@ -1900,7 +1900,7 @@ $$
 m_{t+1}=\arg\max_{m'\in E(m_t,o_t)}U(m',o_t,m_t)
 $$
 
-where \(E\) is the set of eligible transitions.
+where $E$ is the set of eligible transitions.
 
 In plain language:
 
@@ -2014,7 +2014,7 @@ Neither tradition subsumes the other cleanly.
 
 A PID equation is an awful way to represent:
 
-```text id="r3c2ec"
+```text
 Investigate fault,
 unless battery is critical,
 then return home,
@@ -2038,7 +2038,7 @@ We now have both halves of the problem.
 
 Continuous control gives us:
 
-```text id="trf73v"
+```text
 feedback
 dynamics
 stability

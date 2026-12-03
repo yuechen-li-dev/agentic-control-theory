@@ -20,7 +20,7 @@ Effects must be proposed, checked, and either committed or rejected.
 
 Status must be reported and remembered.
 
-Each controller's memory, the \(m_t\) of Chapter 2, must be kept from one decision to the next.
+Each controller's memory, the $m_t$ of Chapter 2, must be kept from one decision to the next.
 
 In a mechanical system, much of this is implicit.
 
@@ -46,11 +46,11 @@ $$
 (m_{t+1},a_t)=\pi(o_t,m_t,r_t)
 $$
 
-The policy \(\pi\) is a function.
+The policy $\pi$ is a function.
 
-It receives memory \(m_t\) and produces the next memory \(m_{t+1}\).
+It receives memory $m_t$ and produces the next memory $m_{t+1}$.
 
-Between decisions, \(m_{t+1}\) has to be kept somewhere, so that it can be handed back to the policy next time.
+Between decisions, $m_{t+1}$ has to be kept somewhere, so that it can be handed back to the policy next time.
 
 That place is where the agent *lives*.
 
@@ -72,7 +72,7 @@ They cannot hold this agent's memory.
 
 The conversation so far (instructions, tool calls, tool results, the model's own previous outputs) is fed back to the model at each step.
 
-The transcript *is* \(m_t\).
+The transcript *is* $m_t$.
 
 ### In the runtime
 
@@ -120,7 +120,7 @@ The controller cannot validate its own state, because its state has no shape to 
 
 ### It conflates observation, memory, and belief
 
-Chapter 2 separated plant state \(x_t\), observation \(o_t\), estimated state \(\hat{x}_t\), and controller state \(m_t\).
+Chapter 2 separated plant state $x_t$, observation $o_t$, estimated state $\hat{x}_t$, and controller state $m_t$.
 
 A transcript mixes all four in one stream of text.
 
@@ -167,7 +167,7 @@ The alternative can be stated as a principle.
 Under this principle, the runtime owns:
 
 * **identity**: which agent this is, and what it is for;
-* **memory**: the agent's controller state, \(m_t\);
+* **memory**: the agent's controller state, $m_t$;
 * **legality**: which actions are permitted, and under what conditions;
 * **effects**: which proposed effects are dispatched, and how their results are recorded;
 * **replay**: the ability to reproduce what happened.
@@ -224,7 +224,7 @@ The simplest structure for runtime-owned state is a **blackboard**: a key-value 
 
 The name comes from early AI systems, in which several specialist components wrote partial results to a shared surface.
 
-In an agentic runtime, the blackboard is simply the concrete form of \(m_t\), together with whatever estimated plant state \(\hat{x}_t\) the agent maintains.
+In an agentic runtime, the blackboard is simply the concrete form of $m_t$, together with whatever estimated plant state $\hat{x}_t$ the agent maintains.
 
 ```text
 Agent.Health          = 42
@@ -279,7 +279,7 @@ The flow's own memory lives in its `board`: a flow-local blackboard with a fixed
 What the controller publishes each turn is a typed `yield`.
 
 ```oct
-package Fleet
+package ShipControl
 
 record ShipObservation {
     HullPercent: Int
@@ -363,7 +363,7 @@ So the observation that arrives as turn input cannot be quietly edited by the co
 
 The only mutable memory a flow has is the memory it declared.
 
-That is the split between \(m_t\) and \(o_t\), enforced by the language: observations arrive as immutable values, and controller memory lives in one declared, owned, inspectable place.
+That is the split between $m_t$ and $o_t$, enforced by the language: observations arrive as immutable values, and controller memory lives in one declared, owned, inspectable place.
 
 In C#, using Dominatus, the same idea is expressed with typed keys and an explicit split between agent-local and shared state:
 
@@ -411,7 +411,7 @@ The runtime knows which state is dirty and needs saving.
 
 For agents that act in the real world, the journal is the beginning of an audit trail.
 
-In control terms, the change journal makes the evolution of \(m_t\) observable.
+In control terms, the change journal makes the evolution of $m_t$ observable.
 
 Chapter 3 introduced observability as a property of the plant: can the controller infer the plant's state from its measurements?
 
@@ -435,16 +435,16 @@ observed information     o
 estimated plant state    x̂
 ```
 
-and, separately, the controller's own memory \(m\).
+and, separately, the controller's own memory $m$.
 
 A runtime gives each of them a home.
 
 | Concept | Where it lives in a runtime |
 | ------- | --------------------------- |
-| Plant state \(x_t\) | The world: the game simulation, the database, the file system, the physical machine. The runtime does not own it; it observes and affects it. |
-| Observation \(o_t\) | Sensor reads, tool results, events, and messages arriving at the agent. |
-| Estimated state \(\hat{x}_t\) | Blackboard entries that represent the agent's beliefs about the world, ideally with timestamps or expiry. |
-| Controller state \(m_t\) | The agent's control structure (its active state or stack) plus blackboard entries for commitments, timers, and plans. |
+| Plant state $x_t$ | The world: the game simulation, the database, the file system, the physical machine. The runtime does not own it; it observes and affects it. |
+| Observation $o_t$ | Sensor reads, tool results, events, and messages arriving at the agent. |
+| Estimated state $\hat{x}_t$ | Blackboard entries that represent the agent's beliefs about the world, ideally with timestamps or expiry. |
+| Controller state $m_t$ | The agent's control structure (its active state or stack) plus blackboard entries for commitments, timers, and plans. |
 
 The separation is not academic.
 
