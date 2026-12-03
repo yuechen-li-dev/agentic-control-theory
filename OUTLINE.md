@@ -124,7 +124,7 @@ The LLM casting model as a control pattern.
 - Recording and replay of model calls; determinism at the boundary
 - Failure handling: invalid output, refusal, timeout, and fallback controllers
 
-### Chapter 10 — Authored Control: Intelligence at Build Time *(planned)*
+### Chapter 10 — Authored Control: Intelligence at Build Time *(draft)*
 
 Using expensive intelligence to build cheap controllers.
 
